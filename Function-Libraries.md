@@ -1381,6 +1381,25 @@ For example, if you slept from 1:30 to 4:00, you would get a Top of the Hour eve
 
 ## Form
 
+### form_addkeyword
+
+**Description**
+
+Returns: bool: true if able to add the keyword, false otherwise
+
+**Parameters**
+
+    Form: akForm: the Form to add a Keyword to  
+    Form: akKeyword: the Keyword to add  
+
+
+**Example**
+
+    set $akKeyword resultfrom keyword_get "ArmorHeavy"  
+    set $did_add resultfrom form_addkeyword $armor_piece $akKeyword  
+
+
+
 ### form_doaction
 
 **Description**
@@ -1529,6 +1548,25 @@ Anywhere a Form is called for in other functions, one of these formIDs can be su
     msg_notify $"{$aleName}!! Yay!!"  
     ; Ale!! Yay!!  
     ; anything that derives from Form can be retrieved with this, including Armor, Weapon, Quest, Spell, MagicEffect, Actor, and other types of objects  
+
+
+
+### form_removekeyword
+
+**Description**
+
+Returns: bool: true if able to remove the keyword, false otherwise
+
+**Parameters**
+
+    Form: akForm: the Form to remove a Keyword from  
+    Form: akKeyword: the Keyword to remove  
+
+
+**Example**
+
+    set $akKeyword resultfrom keyword_get "ArmorHeavy"  
+    set $did_remove resultfrom form_removekeyword $armor_piece $akKeyword  
 
 
 
@@ -2144,6 +2182,25 @@ Sets a value in a JSON file (uses PapyrusUtil/JsonUtil)
     json_setvalue "../somefolder/afile" float "demofloatvalue" 2.3  
 
 JsonUtil automatically appends .json when not given a file extension  
+
+
+## Keyword
+
+### keyword_get
+
+**Description**
+
+Returns: Form: the Keyword to retrieve
+
+**Parameters**
+
+    string: akKeywordString: the string of the keyword to fetch  
+
+
+**Example**
+
+    set $akKeyword resultfrom keyword_get "ArmorHeavy"  
+
 
 
 ## MfgFix
@@ -3507,6 +3564,98 @@ Note: This is more beta than normal; it isn't obvious whether in some cases mult
 
 
 
+## UILIB
+
+### uilib_showlist
+
+**Description**
+
+Returns: int: the index into the string list the user selected
+Displays a list popup, with title and string options as provided by arguments, with optional start and default index
+How to use: https://github.com/schlangster/skyui-lib/wiki/How-to
+
+**Parameters**
+
+    string: asTitle: title for the popup; specify "" for a blank title  
+    string[]: asOptions: string list of options to display in the list popup  
+    int: aiStartIndex: start index for the list  
+    int: aiDefaultIndex: default index for the list  
+
+
+**Example**
+
+    string[] $asOptions  
+    listadd $asOptions "apple" "banana" "orange"  
+    ; If the user picks a fruit, $$ will contain the 0-based index (i.e. 0 for "apple", 1 for "banana")  
+    uilib_showlist "Pick a fruit" $asOptions  
+
+
+
+### uilib_shownotification
+
+**Description**
+
+Displays a notification popup, with optional text color
+How to use: https://github.com/schlangster/skyui-lib/wiki/How-to
+
+**Parameters**
+
+    string: asMessage: notification message  
+    string: asColor: (optional: default "#FFFFFF") text color  
+
+
+**Example**
+
+    uilib_shownotification "You won party snacks!"  
+    uilib_shownotification "You lost the party snacks!" "#FF0000"  
+
+
+
+### uilib_shownotificationicon
+
+**Description**
+
+Displays a notification popup, with icon specified by .swf, with optional icon frame and text color
+How to use: https://github.com/schlangster/skyui-lib/wiki/How-to
+
+**Parameters**
+
+    string: asMessage: notification message  
+    string: asIconPath: path to the .swf icon file  
+    int: aiIconFrame: (optional: default 0) the index of the image frame to use for the icon  
+    string: asColor: (optional: default "#FFFFFF") text color  
+
+
+**Example**
+
+    uilib_shownotification "You won party snacks!" "partysnacks.swf"  
+    uilib_shownotification "You lost the party snacks!" "partysnacks.swf" 0 "#FF0000"  
+
+
+
+### uilib_showtextinput
+
+**Description**
+
+Returns: string: the text the user entered
+Displays a text input popup, with optional title and initial string.
+How to use: https://github.com/schlangster/skyui-lib/wiki/How-to
+
+**Parameters**
+
+    string: asTitle: (optional; default "") title for the popup  
+    string: asInitialText: (optional: default "") initial text for the input field  
+
+
+**Example**
+
+    ; display input text popup with no title or starting text, result in $$  
+    uilib_showtextinput  
+    ; display input text popup with title, result in $result  
+    set $result resultfrom uilib_showtextinput "My Title"  
+
+
+
 ## Utility
 
 ### console
@@ -4066,6 +4215,25 @@ Adds a cum layer to each requested slot for the target Actor
 
 
 
+### sl_adjustenjoyment
+
+**Description**
+
+Calls sslActorAlias.AdjustEnjoyment()
+Should work for both SexLab and SexLab P+
+
+**Parameters**
+
+    Form: actor: target Actor  
+    int: enjoymentAdjustment: amount to adjust by  
+
+
+**Example**
+
+    sl_adjustenjoyment $system.player 30  
+
+
+
 ### sl_advance
 
 **Description**
@@ -4184,6 +4352,23 @@ Only works if called during a scene, when the SexLab thread is still available
     ; this disables orgasm for the player  
     sl_disableorgasm $system.player false  
     ; this enables orgasm for the player  
+
+
+
+### sl_endthread
+
+**Description**
+
+Calls SexLabThread.StopAnimation()
+
+**Parameters**
+
+    Form: actor: target Actor  
+
+
+**Example**
+
+    sl_endthread $system.player  
 
 
 
@@ -4663,6 +4848,25 @@ Adds a cum layer to each requested slot for the target Actor
 
 
 
+### sl_adjustenjoyment
+
+**Description**
+
+Calls sslActorAlias.AdjustEnjoyment()
+Should work for both SexLab and SexLab P+
+
+**Parameters**
+
+    Form: actor: target Actor  
+    int: enjoymentAdjustment: amount to adjust by  
+
+
+**Example**
+
+    sl_adjustenjoyment $system.player 30  
+
+
+
 ### sl_advance
 
 **Description**
@@ -4776,6 +4980,23 @@ Only works if called during a scene, when the SexLab thread is still available
     ; this disables orgasm for the player  
     sl_disableorgasm $system.player false  
     ; this enables orgasm for the player  
+
+
+
+### sl_endthread
+
+**Description**
+
+Calls sslThreadController.EndAnimation(true)
+
+**Parameters**
+
+    Form: actor: target Actor  
+
+
+**Example**
+
+    sl_endthread $system.player  
 
 
 
@@ -5968,6 +6189,40 @@ Returns: int: the action index if the OStim scene metadata has the specified act
 
 
 
+### ostim_getexcitement
+
+**Description**
+
+Returns: float: Returns current actor excitement
+
+**Parameters**
+
+    Form: actor: target Actor  
+
+
+**Example**
+
+    ostim_getexcitement $system.player  
+
+
+
+### ostim_getexcitementmultiplier
+
+**Description**
+
+Returns: float: Returns current actor excitementmultiplier
+
+**Parameters**
+
+    Form: actor: target Actor  
+
+
+**Example**
+
+    ostim_getexcitementmultiplier $system.player  
+
+
+
 ### ostim_getrndactor
 
 **Description**
@@ -6096,6 +6351,26 @@ Returns: bool: true if the specified actor is in the specified OStim scene slot,
 
 
 
+### ostim_modifyexcitement
+
+**Description**
+
+Modifies current actor excitement by the given amount
+
+**Parameters**
+
+    Form: actor: target Actor  
+    float: modvalue: excitement value to apply to excitement  
+    bool: respectMultiplier: (optional; default:false) will the modvalue have the OStim ExcitementMultiplier applied  
+
+
+**Example**
+
+    ostim_modifyexcitement $system.player 20.0 true  
+    ; this call will have the multiplier applied  
+
+
+
 ### ostim_permitclimax
 
 **Description**
@@ -6132,6 +6407,42 @@ Returns: int: Starts an OStim scene and returns the ThreadId
     Form[] $actor_list  
     set $actor_list[0] $system.self  
     ostim_quickstart $actor_list  
+
+
+
+### ostim_setexcitement
+
+**Description**
+
+Sets current actor excitement
+
+**Parameters**
+
+    Form: actor: target Actor  
+    float: value: new excitement value  
+
+
+**Example**
+
+    ostim_setexcitement $system.player 20.0  
+
+
+
+### ostim_setexcitementmultiplier
+
+**Description**
+
+Sets current actor excitementmultiplier
+
+**Parameters**
+
+    Form: actor: target Actor  
+    float: value: new excitementmultiplier value  
+
+
+**Example**
+
+    ostim_setexcitementmultiplier $system.player 20.0  
 
 
 
@@ -6662,6 +6973,44 @@ Tells SLIF to update the actor
     float: max: (optional: default: -1.0) max value  
     float: multiplier: (optional: default: -1.0) multiplier value  
     float: increment: (optional: default: -1.0) increment value  
+
+
+
+
+## The New Gentleman (TNG)
+
+### tng_can_modify_actor
+
+**Description**
+
+Returns: int: value indicating whether the actor can be modified (presumably 0 - false, 1 - true, but I have not confirmed the API result)
+
+**Parameters**
+
+    Form: actor: the Actor target for the TNG call  
+
+
+
+
+### tng_get_actor_size
+
+**Description**
+
+Returns: int: -1 if there is an issue, 0-based size category otherwise
+
+**Parameters**
+
+    Form: actor: the Actor target for the TNG call  
+
+
+
+
+### tng_set_actor_size
+
+**Parameters**
+
+    Form: actor: the Actor target for the TNG call  
+    int: sizeCat: the size category you wish to assign to the target  
 
 
 
