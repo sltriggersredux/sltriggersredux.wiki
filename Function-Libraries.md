@@ -4579,6 +4579,26 @@ Returns: bool: true if the SexLab scene has the specified tag, false otherwise
 
 
 
+### sl_is_aggressive
+
+**Description**
+
+Returns: bool: true if scene for targeted Actor is aggressive; false otherwise
+
+**Parameters**
+
+    Form: actor: the Actor to query about SexLab scene aggression (optional: default: targeted script actor)  
+
+
+**Example**
+
+    ; to determine SexLab scene aggression for Actor currently targeted by script  
+    sl_is_aggressive  
+    ; to determine SexLab scene aggression for specific Actor (in this case, the player, even if script targets non-player)  
+    sl_is_aggressive $system.player  
+
+
+
 ### sl_is_forbidden
 
 **Description**
@@ -5206,6 +5226,26 @@ Returns: bool: true if the SexLab scene has the specified tag, false otherwise
 
     sl_hastag "Oral" $system.self  
     if $$ = true ORAL  
+
+
+
+### sl_is_aggressive
+
+**Description**
+
+Returns: bool: true if scene for targeted Actor is aggressive; false otherwise
+
+**Parameters**
+
+    Form: actor: the Actor to query about SexLab scene aggression (optional: default: targeted script actor)  
+
+
+**Example**
+
+    ; to determine SexLab scene aggression for Actor currently targeted by script  
+    sl_is_aggressive  
+    ; to determine SexLab scene aggression for specific Actor (in this case, the player, even if script targets non-player)  
+    sl_is_aggressive $system.player  
 
 
 
@@ -6675,6 +6715,22 @@ Returns: float: the result of OSLAroused_ModInterface.SetArousalMultiplier(Actor
 **Example**
 
     osla_set_arousal_multiplier $system.self 2.0 "for reasons"  
+
+
+
+## Public Whore
+
+### pw_is_whore_anywhere
+
+**Description**
+
+Returns: bool: true if currently the public whore, false otherwise
+
+
+**Example**
+
+    pw_is_whore_anywhere  
+    msg_console "Currently the public whore? " $$  
 
 
 
