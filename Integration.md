@@ -7,12 +7,14 @@ Let's look over some of the approaches you can take to request scripts be run by
 ## Asking SLTR To Run Scripts
 
 ### ModEvent
+#### OnSLTRequestCommand
 `"OnSLTRequestCommand"`
 
 usage:
 - `targetedActor.SendModEvent("OnSLTRequestCommand", "scriptname")`
   - if everything checks out (valid script, valid actor, etc.), the script will begin executing on the targetedActor
 
+#### OnSLTRequestList
 `"OnSLTRequestList"` (available v111)
 
 usage: 
