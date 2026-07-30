@@ -7,19 +7,19 @@ Let's look over some of the approaches you can take to request scripts be run by
 ## Asking SLTR To Run Scripts
 
 ### ModEvent
-`"sl_triggers_SLTRequestCommand"`
+`"OnSLTRequestCommand"`
 
 usage:
-- `targetedActor.SendModEvent("sl_triggers_SLTRequestCommand", "scriptname")`
+- `targetedActor.SendModEvent("OnSLTRequestCommand", "scriptname")`
   - if everything checks out (valid script, valid actor, etc.), the script will begin executing on the targetedActor
 
-`"sl_triggers_SLTRequestList"` (available v111)
+`"OnSLTRequestList"` (available v111)
 
 usage: 
 - If your list should be attached via StorageUtil to the Form that sends the mod event, either pass 0.0 as the float argument or let it default
-  - `FormYouWantStorageUtilDataAnchoredTo.SendModEvent("sl_triggers_SLTRequestList", "yourStorageUtilStringListKey")`
+  - `FormYouWantStorageUtilDataAnchoredTo.SendModEvent("OnSLTRequestList", "yourStorageUtilStringListKey")`
 - If your list should be attached via StorageUtil to the the global namespace, pass the value `1.7` (yes, specifically `1.7`, I am weird that way)
-  - `FormYouWantStorageUtilDataAnchoredTo.SendModEvent("sl_triggers_SLTRequestList", "yourStorageUtilStringListKey", 1.7)`
+  - `FormYouWantStorageUtilDataAnchoredTo.SendModEvent("OnSLTRequestList", "yourStorageUtilStringListKey", 1.7)`
 - Upon receiving the event, SLTR will populate the indicated StorageUtil key with the list of commands.
 - If you put an event name in the first index of the list prior to calling, SLTR will also fire that event back to you once the list is populated.
 
@@ -35,7 +35,7 @@ The API includes the following functions:
 ### Console Command
 If console commands are more your style, those are available as well.
 
-Fair warning: the current approach hooks the console window and watches for error messages when my slt command is run, then does the work and repaints the text of the console window with happy friendly SLTR messages. I am not sure this will work if scripted via Papyrus script and something like ConsoleUtil-Extended (which allows you to run custom console commands from Papyrus script calls). But manually it's just fine. See the [Console Commands page](https://github.com/lynnpye/sl_triggers/wiki/Console-Commands) for usage info.
+If [ConsoleUtil Extended](https://www.nexusmods.com/skyrimspecialedition/mods/133569) is found, that will be used, otherwise, the current approach hooks the console window and watches for error messages when my slt command is run, then does the work and repaints the text of the console window with happy friendly SLTR messages. I am not sure this will work if scripted via Papyrus script and something like ConsoleUtil-Extended (which allows you to run custom console commands from Papyrus script calls). But manually it's just fine. See the [Console Commands page](https://github.com/lynnpye/sl_triggers/wiki/Console-Commands) for usage info.
 
 ### Extension
 And for the more adventurous souls, you can create an SLTR extension. I will create an example in the future, but for now, you can look at sl_triggersExtensionCore.psc (and the base class for it, sl_triggersExtension.psc) for fairly simple examples. See the [Extensions page](https://github.com/lynnpye/sl_triggers/wiki/Extensions) for more details.
