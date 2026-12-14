@@ -1361,6 +1361,272 @@ Returns the slot mask (https://ck.uesp.net/wiki/Slot_Masks_-_Armor) for the spec
 
 
 
+## AudioUtilTTS
+
+### autts_cancel_pending
+
+**Description**
+
+Drop all narration and character lines waiting or being generated
+Returns: bool: did the AudioUtilTTS function complete successfully
+
+
+
+
+### autts_clear_dialogue_cache
+
+**Description**
+
+Delete every cached dialogue line, so each is generated afresh next time it is said
+Returns: int: the number of files removed
+
+
+
+
+### autts_get_actor_voice
+
+**Description**
+
+Returns: string: which voice the Actor speaks with when no preset is named, and why
+
+**Parameters**
+
+    Form: akSpeaker: the Actor who will be speaking  
+
+
+
+
+### autts_get_api_version
+
+**Description**
+
+Returns: int: the AudioUtilTTS API version
+
+
+
+
+### autts_get_channel
+
+**Description**
+
+Returns: string: AudioUtil channel narration plays on ([playback] channel)
+
+
+
+
+### autts_get_dialogue_status
+
+**Description**
+
+Returns: string: one line status text for unvoice dialogue, on or off and why
+
+
+
+
+### autts_get_player_status
+
+**Description**
+
+Returns: string: one line status text for player lines, on or off and why
+
+
+
+
+### autts_get_speech_channel
+
+**Description**
+
+Returns: string: AudioUtil channel character speech plays on ([speech] channel)
+
+
+
+
+### autts_get_status
+
+**Description**
+
+Returns: string: one line status text
+
+
+
+
+### autts_get_voice_count
+
+**Description**
+
+Returns: int: the number of voices in the default model (0 while it is not loaded)
+
+
+
+
+### autts_has_preset
+
+**Description**
+
+Returns: bool: true when the preset is defined, false otherwise
+
+**Parameters**
+
+    string: asPreset: a preset voice to use  
+
+
+
+
+### autts_is_busy
+
+**Description**
+
+Returns: bool: true while narration or character line is waiting or being generated
+
+
+
+
+### autts_is_dialogue_enabled
+
+**Description**
+
+Returns: bool: true if unvoiced dialogue enabled, false otherwise
+
+
+
+
+### autts_is_enabled
+
+**Description**
+
+Returns: bool: true if enabled, false otherwise
+
+
+
+
+### autts_is_narration_free
+
+**Description**
+
+Returns: bool: true if a narration line sent right now would be taken i.e. autts_speak_from
+
+
+
+
+### autts_is_player_enabled
+
+**Description**
+
+Returns: bool: true if player lines enabled, false otherwise
+
+
+
+
+### autts_is_ready
+
+**Description**
+
+Returns: bool: is AudioUtilTTS ready
+
+
+
+
+### autts_is_speech_free
+
+**Description**
+
+Returns: bool: true if a speech line sent right now would be taken i.e. autts_speak_actor_from
+
+
+
+
+### autts_reload_config
+
+**Description**
+
+Re-read AudioUtilTTS.toml, the preset files, the model.toml files and the voice type patches, and reload the models
+Returns: bool: false if AudioUtilTTS.toml did not parse the previous settings were kept
+
+
+
+
+### autts_set_dialogue_enabled
+
+**Description**
+
+Session switch on top of [dialogue] enable, cannot switch feature on when config had it off at game start
+
+**Parameters**
+
+    bool: abEnabled: enabled state to switch to  
+
+
+
+
+### autts_set_enabled
+
+**Description**
+
+Session switch on top of [general] enable, switching off drops waiting lines
+
+**Parameters**
+
+    bool: abEnabled: enabled state to switch to  
+
+
+
+
+### autts_set_player_enabled
+
+**Description**
+
+Session switch on top of [player] enable
+
+**Parameters**
+
+    bool: abEnabled: enabled state to switch to  
+
+
+
+
+### autts_speak_actor_from
+
+**Description**
+
+Make an actor say a line, positioned on them, on the character channel
+Returns: bool: did the AudioUtilTTS function complete successfully
+
+**Parameters**
+
+    string: asSender: mod responsible for the call, typically a mod name, used for logging  
+    Form: akSpeaker: the Actor who will be speaking  
+    string: asText: the text to speak  
+    string: asPreset: (optional: default: "") a preset voice to use  
+    bool: abLipSync: (optional: default: true) whether to perform lip syncing  
+
+
+
+
+### autts_speak_from
+
+**Description**
+
+Queue a narration line
+Returns: bool: did the AudioUtilTTS function complete successfully
+
+**Parameters**
+
+    string: asSender: mod responsible for the call, typically a mod name, used for logging  
+    string: asText: the text to speak  
+    string: asPreset: (optional: default: "") a preset voice to use  
+
+
+
+
+### autts_stop_speaking
+
+**Description**
+
+Drop waiting lines and cut whatever is being spoken
+
+
+
+
 ## Core
 
 ### toh_elapsed_time
